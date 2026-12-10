@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sedang Pembaruan — adip.journey</title>
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Plus Jakarta Sans', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    },
+                    keyframes: {
+                        floatSlow: {
+                            '0%, 100%': { transform: 'translateY(0px)' },
+                            '50%': { transform: 'translateY(-8px)' },
+                        },
+                        pulseGlow: {
+                            '0%, 100%': { opacity: '0.45', transform: 'scale(1)' },
+                            '50%': { opacity: '0.75', transform: 'scale(1.05)' },
+                        }
+                    },
+                    animation: {
+                        floatSlow: 'floatSlow 4.5s ease-in-out infinite',
+                        pulseGlow: 'pulseGlow 6s ease-in-out infinite',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <!-- SweetAlert2 -->
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+    <style>
+        body { font-family: 'Plus Jakarta Sans', sans-serif; }
+        .glass-card {
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+        }
+        /* Styling Popup SweetAlert2 agar menyatu dengan tema adip.journey */
+        .swal2-popup.adip-popup {
+            border-radius: 1.5rem;
+            padding: 1.75rem;
+            border: 1px solid rgba(148, 163, 184, 0.22);
+        }
+        html.dark .swal2-popup.adip-popup {
+            background: #0f172a;
+            color: #f1f5f9;
+            border-color: rgba(51, 65, 85, 0.8);
+        }
+        html:not(.dark) .swal2-popup.adip-popup {
+            background: #ffffff;
+            color: #0f172a;
+        }
+    </style>
+</head>
+<body class="min-h-screen bg-slate-50 text-slate-800 dark:bg-slate-950 dark:text-slate-100 transition-colors duration-300 selection:bg-indigo-500 selection:text-white flex flex-col justify-between relative overflow-x-hidden">
+
+    <!-- EFEK CAHAYA LATAR -->
+    <div class="fixed top-10 left-1/2 -translate-x-1/2 w-[560px] h-[300px] bg-indigo-500/15 dark:bg-indigo-500/10 blur-[110px] rounded-full pointer-events-none animate-pulseGlow"></div>
+    <div class="fixed bottom-10 right-10 w-64 h-64 bg-cyan-400/10 blur-[90px] rounded-full pointer-events-none"></div>
+
+    <!-- HEADER MINI -->
+    <header class="relative z-10 max-w-5xl w-full mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
+        <a href="#" class="flex items-center gap-2.5 group">
+            <div class="w-9 h-9 rounded-xl bg-gradient-to-tr from-indigo-600 to-cyan-500 flex items-center justify-center text-white font-bold shadow-md shadow-indigo-500/20 group-hover:scale-105 transition">
+                <i data-lucide="compass" class="w-5 h-5"></i>
+            </div>
+            <span class="font-extrabold text-lg tracking-tight">adip<span class="text-indigo-600 dark:text-indigo-400">.journey</span></span>
+        </a>
+
+        <button id="btnToggleTheme" title="Ganti Tema" class="p-2.5 rounded-xl bg-white/80 dark:bg-slate-900/80 border border-slate-200/80 dark:border-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 active:scale-95 transition">
+            <i data-lucide="moon" class="w-4 h-4 block dark:hidden"></i>
+            <i data-lucide="sun" class="w-4 h-4 hidden dark:block text-amber-400"></i>
+        </button>
+    </header>
+
+    <!-- KONTEN UTAMA MAINTENANCE -->
+    <main class="relative z-10 max-w-2xl w-full mx-auto px-4 sm:px-6 py-10 my-auto">
+        <div class="glass-card bg-white/85 dark:bg-slate-900/80 border border-slate-200/80 dark:border-slate-800/80 rounded-3xl p-7 sm:p-10 shadow-xl text-center">
+
+            <!-- Badge Status -->
+            <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-amber-50 dark:bg-amber-950/50 border border-amber-200/80 dark:border-amber-800/60 text-amber-700 dark:text-amber-400 text-xs font-semibold mb-6">
+                <span class="w-2 h-2 rounded-full bg-amber-500 animate-ping"></span>
+                <span>System Update & Maintenance</span>
+            </div>
+
+            <!-- Ikon Utama Melayang -->
+            <div class="w-20 h-20 rounded-2xl bg-gradient-to-tr from-indigo-600 to-cyan-500 text-white mx-auto mb-6 flex items-center justify-center shadow-lg shadow-indigo-500/25 animate-floatSlow">
+                <i data-lucide="wrench" class="w-9 h-9"></i>
+            </div>
+
+            <h1 class="text-2xl sm:text-4xl font-extrabold tracking-tight text-slate-900 dark:text-white leading-tight">
+                Sedang Dalam <span class="text-transparent bg-clip-text bg-gradient-to-r from-indigo-600 via-blue-500 to-cyan-400">Pembaruan</span>
+            </h1>
+
+            <p class="mt-4 text-sm sm:text-base text-slate-600 dark:text-slate-400 leading-relaxed max-w-lg mx-auto">
+                <strong class="text-slate-800 dark:text-slate-200">adip.journey</strong> sedang menjalani pembaruan sistem, peningkatan performa, serta penambahan fitur baru agar pengalaman membaca dan menjelajah semakin nyaman.
+            </p>
+
+            <!-- Progress Pembaruan -->
+            <div class="mt-7 text-left bg-slate-50 dark:bg-slate-950/60 border border-slate-200/70 dark:border-slate-800 rounded-2xl p-4 sm:p-5">
+                <div class="flex items-center justify-between text-xs font-semibold mb-2">
+                    <span class="text-slate-600 dark:text-slate-300 flex items-center gap-1.5">
+                        <i data-lucide="loader-2" class="w-3.5 h-3.5 text-indigo-600 dark:text-indigo-400 animate-spin"></i>
+                        <span id="teksProgress">Sinkronisasi data & pembaruan antarmuka...</span>
+                    </span>
+                    <span id="persenProgress" class="font-mono text-indigo-600 dark:text-indigo-400">75%</span>
+                </div>
+                <div class="w-full h-2.5 rounded-full bg-slate-200 dark:bg-slate-800 overflow-hidden">
+                    <div id="barProgress" class="h-full w-[75%] rounded-full bg-gradient-to-r from-indigo-600 via-blue-500 to-cyan-400 transition-all duration-500"></div>
+                </div>
+                <p class="text-[11px] text-slate-400 mt-2.5 font-mono">
+                    Estimasi selesai: <span id="estimasiSelesai" class="text-slate-600 dark:text-slate-300">Segera kembali online</span>
+                </p>
+            </div>
+
+            <!-- Catatan Pembaruan Singkat -->
+            <div class="mt-6 grid grid-cols-1 sm:grid-cols-3 gap-3 text-left">
+                <div class="p-3.5 rounded-2xl bg-slate-50/90 dark:bg-slate-800/40 border border-slate-200/60 dark:border-slate-800">
+                    <div class="text-xs font-bold text-slate-800 dark:text-slate-200 flex items-center gap-1.5">
+                        <i data-lucide="sparkles" class="w-3.5 h-3.5 text-indigo-500"></i> Fitur Baru
+                    </div>
+                    <p class="text-[11px] text-slate-500 dark:text-slate-400 mt-1">Penyempurnaan tampilan & interaktivitas halaman.</p>
+                </div>
+                <div class="p-3.5 rounded-2xl bg-slate-50/90 dark:bg-slate-800/40 border border-slate-200/60 dark:border-slate-800">
+                    <div class="text-xs font-bold text-slate-800 dark:text-slate-200 flex items-center gap-1.5">
+                        <i data-lucide="database" class="w-3.5 h-3.5 text-cyan-500"></i> Database
+                    </div>
+                    <p class="text-[11px] text-slate-500 dark:text-slate-400 mt-1">Optimasi struktur & kecepatan muat data.</p>
+                </div>
+                <div class="p-3.5 rounded-2xl bg-slate-50/90 dark:bg-slate-800/40 border border-slate-200/60 dark:border-slate-800">
+                    <div class="text-xs font-bold text-slate-800 dark:text-slate-200 flex items-center gap-1.5">
+                        <i data-lucide="shield-check" class="w-3.5 h-3.5 text-emerald-500"></i> Keamanan
+                    </div>
+                    <p class="text-[11px] text-slate-500 dark:text-slate-400 mt-1">Pengecekan stabilitas sebelum dibuka kembali.</p>
+                </div>
+            </div>
+
+            <!-- Tombol Aksi -->
+            <div class="mt-8 flex flex-wrap items-center justify-center gap-3">
+                <button id="btnCekUlang" class="px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 active:scale-95 text-white text-sm font-semibold shadow-lg shadow-indigo-600/25 transition flex items-center gap-2">
+                    <i data-lucide="refresh-cw" class="w-4 h-4"></i> Muat Ulang Halaman
+                </button>
+                <button type="button" id="btnHubKreator" class="px-5 py-2.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-indigo-500 active:scale-95 text-slate-700 dark:text-slate-200 text-sm font-semibold transition flex items-center gap-2">
+                    <i data-lucide="message-circle" class="w-4 h-4 text-indigo-600 dark:text-indigo-400"></i> Hubungi Kreator
+                </button>
+            </div>
+        </div>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="relative z-10 py-6 text-center text-xs text-slate-500 dark:text-slate-400">
+        &copy; 2026 <strong class="text-slate-700 dark:text-slate-200">adip.journey</strong> • Terima kasih atas kesabarannya.
+    </footer>
+
+    <script>
+        lucide.createIcons();
+
+        const CONFIG_MAINTENANCE = {
+            persen: 75,
+            status: "Sinkronisasi data & pembaruan antarmuka...",
+            estimasi: "Hari ini • Segera kembali online"
+        };
+
+        document.getElementById("persenProgress").textContent = `${CONFIG_MAINTENANCE.persen}%`;
+        document.getElementById("barProgress").style.width = `${CONFIG_MAINTENANCE.persen}%`;
+        document.getElementById("teksProgress").textContent = CONFIG_MAINTENANCE.status;
+        document.getElementById("estimasiSelesai").textContent = CONFIG_MAINTENANCE.estimasi;
+
+        // Popup modern saat tombol Hubungi Kreator diklik
+        document.getElementById("btnHubKreator").addEventListener("click", () => {
+            const isDark = document.documentElement.classList.contains("dark");
+            Swal.fire({
+                customClass: {
+                    popup: "adip-popup shadow-2xl"
+                },
+                background: isDark ? "#0f172a" : "#ffffff",
+                color: isDark ? "#f1f5f9" : "#0f172a",
+                html: `
+                    <div class="flex flex-col items-center text-center pt-1">
+                        <div class="w-14 h-14 rounded-2xl bg-indigo-50 dark:bg-indigo-950/80 border border-indigo-200/70 dark:border-indigo-800/70 text-indigo-600 dark:text-indigo-400 flex items-center justify-center mb-4">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>
+                        </div>
+                        <span class="text-[11px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-amber-100/80 dark:bg-amber-950/70 text-amber-700 dark:text-amber-400 mb-2">
+                            Dalam Pengembangan
+                        </span>
+                        <h3 class="text-xl font-extrabold tracking-tight mb-2">
+                            Maaf, Sedang Dalam Pengembangan
+                        </h3>
+                        <p class="text-sm text-slate-500 dark:text-slate-400 leading-relaxed max-w-sm">
+                            Fitur kontak langsung kreator di <strong class="text-slate-700 dark:text-slate-200">adip.journey</strong> sedang disiapkan dan akan segera aktif pada pembaruan berikutnya.
+                        </p>
+                    </div>
+                `,
+                confirmButtonText: "Mengerti",
+                confirmButtonColor: "#4f46e5",
+                showClass: {
+                    popup: "swal2-show",
+                    backdrop: "swal2-backdrop-show"
+                },
+                hideClass: {
+                    popup: "swal2-hide",
+                    backdrop: "swal2-backdrop-hide"
+                }
+            });
+        });
+
+        document.getElementById("btnCekUlang").addEventListener("click", () => {
+            Swal.fire({
+                toast: true,
+                position: "top-end",
+                icon: "info",
+                title: "Memeriksa status terbaru...",
+                showConfirmButton: false,
+                timer: 1000
+            });
+            setTimeout(() => window.location.reload(), 650);
+        });
+
+        // Sinkronisasi Dark/Light Mode dengan adip.journey
+        document.getElementById("btnToggleTheme").addEventListener("click", () => {
+            document.documentElement.classList.toggle("dark");
+            const isDark = document.documentElement.classList.contains("dark");
+            localStorage.setItem("adip_journey_theme", isDark ? "dark" : "light");
+        });
+
+        if (
+            localStorage.getItem("adip_journey_theme") === "dark" ||
+            (!("adip_journey_theme" in localStorage) && window.matchMedia("(prefers-color-scheme: dark)").matches)
+        ) {
+            document.documentElement.classList.add("dark");
+        }
+    </script>
+</body>
+</html>
